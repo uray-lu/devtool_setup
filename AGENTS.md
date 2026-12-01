@@ -11,7 +11,7 @@ Personal dotfiles plus three scripts:
 | Script | Does |
 | --- | --- |
 | `install.sh` | Homebrew, Brewfile apps, oh-my-zsh, zsh plugins |
-| `apply-configs.sh` | writes `configs/` into `~`, `~/.config` and `~/.claude`, generates per-machine identity |
+| `apply-configs.sh` | writes `configs/` into `~` (including `.zprofile`), `~/.config`, `~/.claude` and the VS Code user settings, generates per-machine identity |
 | `snapshot.sh` | reverse: pulls the live system state back into `configs/` |
 
 Nothing machine-specific is tracked. Git identity and work-only settings are
@@ -51,8 +51,10 @@ cd ~/personal/devtool_setup
 # 2. install tooling
 bash install.sh
 
-# 3. SSH keys + ~/.ssh/config    -> ask the user, see README
-# 4. gh auth login               -> interactive, the user runs it
+# 3. SSH keys + ~/.ssh/config    -> ask the user, see README; when migrating,
+#                                   the user restores the age archive (README step 0)
+# 4. gh auth login               -> interactive, the user runs it, before the
+#                                   first `claude` start (private plugin marketplace)
 
 # 5. apply configs, non-interactively
 GIT_NAME="<asked>" GIT_EMAIL="<asked>" MACHINE=work|personal \
@@ -96,7 +98,10 @@ env -u GOPRIVATE zsh -ic 'echo $GOPRIVATE'
   `git config --global user.email ...` is the usual cause; unset it and move the
   value into `~/.gitconfig.local`.
 - **`snapshot.sh` regenerates the Brewfile**, so it picks up unrelated package
-  changes. Commit those separately from config changes.
+  changes. Commit those separately from config changes. It also drops casks for
+  apps installed outside brew; adopt them first with
+  `brew install --cask --adopt <cask>`, or re-add pkg casks (`nordvpn`, `zoom`)
+  by hand.
 - **The work URL rewrite depends on the `github.com-emu` host alias** in
   `~/.ssh/config`. Applying `MACHINE=work` without that block gives clone
   failures against a host SSH cannot resolve.

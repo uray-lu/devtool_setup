@@ -23,8 +23,9 @@ EOF
 fi
 
 echo "==> Snapshotting current configs"
-mkdir -p "$CFG/nvim" "$CFG/ghostty" "$CFG/fastfetch" "$CFG/claude"
+mkdir -p "$CFG/nvim" "$CFG/ghostty" "$CFG/fastfetch" "$CFG/claude" "$CFG/vscode"
 cp "$HOME/.zshrc"                       "$CFG/zshrc"
+cp "$HOME/.zprofile"                    "$CFG/zprofile"
 cp "$HOME/.gitconfig"                   "$CFG/gitconfig"
 cp "$HOME/.config/nvim/init.lua"        "$CFG/nvim/init.lua"
 cp "$HOME/.config/ghostty/config"       "$CFG/ghostty/config"
@@ -32,6 +33,7 @@ cp "$HOME/.config/starship.toml"        "$CFG/starship.toml"
 cp "$HOME/.config/fastfetch/config.jsonc" "$CFG/fastfetch/config.jsonc"
 cp "$HOME/.config/fastfetch/r-logo.txt" "$CFG/fastfetch/r-logo.txt"
 [[ -f "$HOME/.config/git/ignore" ]] && cp "$HOME/.config/git/ignore" "$CFG/git_global_ignore"
+cp "$HOME/Library/Application Support/Code/User/settings.json" "$CFG/vscode/settings.json"
 cp "$HOME/.claude/statusline-command.sh" "$CFG/claude/statusline-command.sh"
 # The auth token is a secret: commit a placeholder in its place. apply-configs.sh
 # recognises the placeholder and keeps each machine's own token.

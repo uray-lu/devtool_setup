@@ -1,0 +1,27 @@
+{
+    "makefile.configureOnOpen": true,
+    "files.autoSave": "afterDelay",
+    "github.copilot.enable": {
+        "*": true,
+        "plaintext": false,
+        "markdown": false,
+        "scminput": false,
+        "yaml": true
+    },
+    "github.copilot.nextEditSuggestions.enabled": true,
+    "github.copilot.selectedCompletionModel": "",
+    "terminal.external.osxExec": "warp.app",
+    "files.insertFinalNewline": true,
+    "notebook.insertFinalNewline": true,
+    "workbench.activityBar.location": "top",
+    "editor.formatOnSave": true,
+    "window.newWindowDimensions": "offset",
+    "terminal.integrated.fontSize": 14,
+    "go.toolsManagement.autoUpdate": true,
+    "window.zoomLevel": 2,
+    "workbench.editor.enablePreview": false,
+    "extensions.autoUpdate": "off",
+    "extensions.autoCheckUpdates": false,
+    "update.mode": "manual",
+    "workbench.colorTheme": "Falcon Dark"
+}

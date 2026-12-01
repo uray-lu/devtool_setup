@@ -116,6 +116,7 @@ setup_local
 
 echo "==> Applying configs"
 backup_and_copy "$CFG/zshrc"                    "$HOME/.zshrc"
+backup_and_copy "$CFG/zprofile"                 "$HOME/.zprofile"
 backup_and_copy "$CFG/gitconfig"                "$HOME/.gitconfig"
 backup_and_copy "$CFG/nvim/init.lua"            "$HOME/.config/nvim/init.lua"
 backup_and_copy "$CFG/ghostty/config"           "$HOME/.config/ghostty/config"
@@ -123,6 +124,7 @@ backup_and_copy "$CFG/starship.toml"            "$HOME/.config/starship.toml"
 backup_and_copy "$CFG/fastfetch/config.jsonc"   "$HOME/.config/fastfetch/config.jsonc"
 backup_and_copy "$CFG/fastfetch/r-logo.txt"     "$HOME/.config/fastfetch/r-logo.txt"
 backup_and_copy "$CFG/git_global_ignore"        "$HOME/.config/git/ignore"
+backup_and_copy "$CFG/vscode/settings.json"     "$HOME/Library/Application Support/Code/User/settings.json"
 backup_and_copy "$CFG/claude/statusline-command.sh" "$HOME/.claude/statusline-command.sh"
 apply_claude_settings
 

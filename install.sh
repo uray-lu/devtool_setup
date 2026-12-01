@@ -13,7 +13,12 @@ if ! command -v brew >/dev/null 2>&1; then
 fi
 
 echo "==> Installing brew packages, casks, and VS Code extensions from Brewfile"
-brew bundle install --file="$SCRIPT_DIR/Brewfile"
+# Keep going on failure: one bad entry (an app IT or you already installed by
+# hand, an unreachable go module) must not skip the oh-my-zsh setup below.
+if ! brew bundle install --file="$SCRIPT_DIR/Brewfile"; then
+  echo "  WARN: some Brewfile entries failed (see above). Fix them, then re-run:"
+  echo "        brew bundle install --file=$SCRIPT_DIR/Brewfile"
+fi
 
 echo "==> Installing oh-my-zsh (if missing)"
 if [[ ! -d "$HOME/.oh-my-zsh" ]]; then
