@@ -47,6 +47,8 @@ brew "node"
 brew "openapi-generator"
 # Apache Parquet command-line tools and utilities
 brew "parquet-cli"
+# Python package management tool
+brew "poetry"
 # PDF rendering library (based on the xpdf-3.0 code base)
 brew "poppler"
 # Interpreted, interactive, object-oriented programming language
@@ -67,6 +69,8 @@ brew "tree"
 brew "tree-sitter-cli"
 # Markup-based typesetting system
 brew "typst"
+# Command-line unarchiving tools supporting multiple formats
+brew "unar"
 # Extremely fast Python package installer and resolver, written in Rust
 brew "uv"
 # Blazing fast terminal file manager written in Rust, based on async I/O
@@ -75,13 +79,26 @@ brew "yazi"
 brew "hashicorp/tap/terraform", trusted: true
 # Time tracker
 cask "activitywatch"
+# Chromium based browser
+cask "arc"
+# Anthropic's official Claude AI desktop app
+cask "claude"
 # Terminal-based AI coding assistant
 cask "claude-code"
+# App to build and share containerised applications and microservices
+cask "docker-desktop"
+# Online diagram software
+cask "drawio"
+# JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
 # Software for Logitech devices
 cask "logi-options+"
+# VPN client for secure internet access and private browsing
+cask "nordvpn"
+# App to write, plan, collaborate, and get organised
+cask "notion"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
 # Collaboration platform for API development
@@ -94,6 +111,8 @@ cask "session-manager-plugin"
 cask "thebrowsercompany-dia"
 # Open-source code editor
 cask "visual-studio-code"
+# Video communication and virtual meeting platform
+cask "zoom"
 vscode "4ops.terraform"
 vscode "akamud.vscode-theme-onedark"
 vscode "astro-build.astro-vscode"
@@ -118,6 +137,5 @@ vscode "yzhang.markdown-all-in-one"
 go "golang.org/x/tools/cmd/goimports"
 go "github.com/golangci/golangci-lint/cmd/golangci-lint"
 go "golang.org/x/tools/gopls"
-go "adc.github.trendmicro.com/CoreTech-WRS/RiskAI/cmd/ptnutil"
 go "honnef.co/go/tools/cmd/staticcheck"
 npm "corepack"
